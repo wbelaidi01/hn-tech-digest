@@ -110,6 +110,12 @@ class TestPrompts:
         assert "at most 5 stories" in prompt
         assert "EXACTLY" in prompt
 
+    def test_selection_prompt_carries_no_engagement_metrics(self):
+        prompt = build_selection_prompt([make_story("AI chip unveiled")], max_stories=5)
+        assert '"score"' not in prompt
+        assert '"comments"' not in prompt
+        assert '"author"' not in prompt
+
     def test_script_prompt_has_length_and_style_rules(self):
         prompt = build_script_prompt([StoryDigest(title="AI chip unveiled", summary="A new chip.")])
         assert "170 to 230 words" in prompt

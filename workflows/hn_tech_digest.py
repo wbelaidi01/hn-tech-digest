@@ -87,28 +87,19 @@ def parse_hn_item(data: dict) -> HNStory | None:
 
 def build_selection_prompt(stories: list[HNStory], max_stories: int) -> str:
     listing = json.dumps(
-        [
-            {
-                "title": s.title,
-                "url": s.url,
-                "score": s.score,
-                "author": s.author,
-                "comments": s.comments,
-            }
-            for s in stories
-        ],
+        [{"title": s.title, "url": s.url} for s in stories],
         indent=2,
     )
     return f"""You are the editor of a daily tech news digest for a technology professional.
 
-Here are the current Hacker News front-page stories (title, URL, score, author, comment count):
+Here are the current Hacker News front-page stories (title and URL):
 {listing}
 
 Rules:
 - Keep ONLY genuine technology-sector news: software, hardware, AI/ML, cybersecurity, programming, startups and tech business, tech policy, space and science engineering.
 - EXCLUDE personal blogs and personal essays, non-tech topics (general politics, world news, entertainment, sports, finance unrelated to tech), and stories whose title carries no tech signal.
 - Select at most {max_stories} stories: the most important and interesting for a tech professional.
-- For each selected story, write a faithful two-sentence summary in English based ONLY on the information given above (title, URL/domain, score). Never invent facts, quotes or details that are not present. If a title is ambiguous, describe only what the story appears to be about.
+- For each selected story, write a faithful two-sentence summary in English of what the story is about, based ONLY on its title and URL/domain. Never invent facts, quotes, numbers or details that are not present. Do not mention scores, comment counts or engagement metrics. If a title is ambiguous, describe only the topic it appears to cover, without adding specifics.
 - Copy each selected story's title EXACTLY as given in the list.
 
 Return ONLY a JSON object of the form:
