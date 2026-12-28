@@ -36,3 +36,6 @@ ignore = [
 "workflows/hn_tech_digest.py" = [
     "B008", # Depends(slot) in parameter defaults is the SDK's documented DI pattern
 ]
+"evals/*.py" = [
+    "BLE001", # eval scripts must turn any task/judge error into a score, not crash the run
+]

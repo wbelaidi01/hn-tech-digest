@@ -34,18 +34,30 @@ from workflows.hn_tech_digest import CHAT_MODEL, HNStory, build_selection_prompt
 client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 TECH = [
-    ("M4 Max on Linux: up to 2.8x the battery life", "https://axxzywastaken.github.io/aurora-feed/"),
+    (
+        "M4 Max on Linux: up to 2.8x the battery life",
+        "https://axxzywastaken.github.io/aurora-feed/",
+    ),
     ("JSON Huang: an algorithm for parsing JSON on GPUs", "http://chunkofcoal.com/posts/gpu-json/"),
     ("Ansible Galaxy down over 24 hours, no ETA for recovery", "https://status.ansible.community"),
     ("University systems down after cybersecurity incident", "https://it.arizona.edu/incident"),
     ("Kubernetes 1.36 released", "https://kubernetes.io/blog/2026/12/kubernetes-1-36/"),
     ("Postgres 18 benchmark results published", "https://www.postgresql.org/about/news/"),
-    ("AI chip startup raises $200M Series C", "https://techcrunch.com/2026/12/28/ai-chip-series-c/"),
+    (
+        "AI chip startup raises $200M Series C",
+        "https://techcrunch.com/2026/12/28/ai-chip-series-c/",
+    ),
     ("EU publishes AI Act enforcement guidelines", "https://ec.europa.eu/ai-act-guidelines"),
     ("Rust 2.0 released", "https://blog.rust-lang.org/2026/12/28/Rust-2.0/"),
-    ("New microcode update fixes CPU security flaw", "https://www.intel.com/content/www/us/en/security-center/advisory.html"),
+    (
+        "New microcode update fixes CPU security flaw",
+        "https://www.intel.com/content/www/us/en/security-center/advisory.html",
+    ),
     ("James Webb telescope captures new exoplanet images", "https://www.nasa.gov/webb-exoplanet"),
-    ("Fusion reactor achieves net energy gain milestone", "https://www.energy.gov/fusion-milestone"),
+    (
+        "Fusion reactor achieves net energy gain milestone",
+        "https://www.energy.gov/fusion-milestone",
+    ),
     ("SQLite 4.0 announced with new query engine", "https://sqlite.org/2026/sqlite4.html"),
     ("Major browser ships WebGPU support by default", "https://webkit.org/blog/webgpu-default"),
 ]
