@@ -383,6 +383,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "mistralai-evaluations" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "ruff" },
@@ -397,6 +398,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "mistralai-evaluations", specifier = ">=0.12.1" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-asyncio", specifier = ">=0.23" },
     { name = "ruff", specifier = ">=0.6" },
@@ -699,6 +701,21 @@ agents = [
     { name = "authlib" },
     { name = "griffe" },
     { name = "mcp" },
+]
+
+[[package]]
+name = "mistralai-evaluations"
+version = "0.12.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama" },
+    { name = "mistralai" },
+    { name = "pydantic" },
+    { name = "structlog" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6d/d8/9b64ebe586b673c40e72e291c168d35bdae022a46c688b3f37b41180bc2a/mistralai_evaluations-0.12.1.tar.gz", hash = "sha256:0ab0cd2736e35f188a9a757f5d3eb2bbd84be02758a456e2bb5cf0f1a4cecf91", size = 205244, upload-time = "2026-12-21T13:05:54.35Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fa/dc/62d00e578a278de20001c8dc62ea464231bc77ba7bb6949f52e7a3b9f158/mistralai_evaluations-0.12.1-py3-none-any.whl", hash = "sha256:d6b9aa3441bb9611c3af0cca8fcfa6c1fde27f68a3ab58d13742a5ae227ed602", size = 235292, upload-time = "2026-12-21T13:05:52.232Z" },
 ]
 
 [[package]]
