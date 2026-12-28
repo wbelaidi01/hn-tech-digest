@@ -1,0 +1,41 @@
+[project]
+name = "hn-tech-digest"
+version = "0.1.0"
+description = "Hacker News tech digest workflow: tech-only summaries, podcast audio briefing, Gmail delivery"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "mistralai-workflows[mistralai]>=4.0.2,<5.0.0",
+    "httpx>=0.27,<1",
+    "pydantic>=2.14",
+]
+
+[dependency-groups]
+dev = [
+    "mistralai-evaluations>=0.12.1",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+ignore = [
+    "PLR0402", # SDK docs canonical style: import mistralai.workflows as workflows
+]
+
+[tool.ruff.lint.per-file-ignores]
+"workflows/hn_tech_digest.py" = [
+    "B008", # Depends(slot) in parameter defaults is the SDK's documented DI pattern
+]
+"evals/*.py" = [
+    "BLE001", # eval scripts must turn any task/judge error into a score, not crash the run
+]
